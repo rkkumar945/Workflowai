@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkFlowAI · VyaparFlow AI</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>WorkFlowAI <small>VyaparFlow AI</small></h1>
+        <p id="bizName">Loading…</p>
+      </div>
+    </div>
+    <span id="modeBadge" class="badge">…</span>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="dashboard" class="active">📊 Dashboard</button>
+    <button data-tab="enquiry">💬 Enquiry Desk</button>
+    <button data-tab="leads">👥 Leads</button>
+    <button data-tab="reminders">⏰ Reminders</button>
+    <button data-tab="business">🏪 Business &amp; FAQs</button>
+  </nav>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="tab-dashboard" class="tab active">
+      <div id="metrics" class="grid metrics"></div>
+      <div class="grid two">
+        <div class="card"><h3>Enquiries · last 7 days</h3><div id="chart7" class="bars"></div></div>
+        <div class="card"><h3>Lead pipeline</h3><div id="pipeline"></div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>Upcoming reminders</h3><div id="dashReminders"></div></div>
+        <div class="card"><h3>Recent enquiries</h3><div id="dashEnquiries"></div></div>
+      </div>
+    </section>
+
+    <!-- Enquiry desk -->
+    <section id="tab-enquiry" class="tab">
+      <div class="grid two">
+        <div class="card">
+          <h3>Customer enquiry desk</h3>
+          <p class="muted">Paste a customer message from WhatsApp, a call or walk-in. The assistant replies, extracts the lead and creates reminders.</p>
+          <form id="enquiryForm">
+            <label>Customer name (optional)<input name="customer_name" maxlength="80" placeholder="Auto-detected from the message if blank"></label>
+            <label>Channel
+              <select name="channel">
+                <option value="web">Website</option><option value="whatsapp">WhatsApp</option>
+                <option value="phone">Phone call</option><option value="email">Email</option>
+                <option value="walk-in">Walk-in</option>
+              </select>
+            </label>
+            <label>Customer message<textarea name="message" rows="6" required minlength="3" maxlength="2000" placeholder="e.g. Hi, I want admission for my son. Call me on 98xxxxxx10"></textarea></label>
+            <button class="btn primary" type="submit">Process enquiry</button>
+          </form>
+          <h4>Try a sample</h4>
+          <div id="samples" class="chips"></div>
+        </div>
+        <div class="card">
+          <h3>AI result</h3>
+          <div id="result" class="muted">Submit an enquiry to see the reply, extracted lead and reminders here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leads -->
+    <section id="tab-leads" class="tab">
+      <div class="card">
+        <div class="toolbar">
+          <input id="leadQ" type="search" placeholder="Search name, contact, requirement…">
+          <select id="leadStatus"><option value="">All statuses</option>
+            <option>new</option><option>contacted</option><option>qualified</option><option>won</option><option>lost</option></select>
+          <select id="leadUrgency"><option value="">All urgencies</option>
+            <option>high</option><option>medium</option><option>low</option></select>
+          <button class="btn" id="leadReset" type="button">Reset</button>
+          <button class="btn primary" id="leadNew" type="button">+ New lead</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Contact</th><th>Requirement</th><th>Urgency</th><th>Status</th><th>Open tasks</th><th>Created</th><th></th></tr></thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reminders -->
+    <section id="tab-reminders" class="tab">
+      <div class="grid two wide-left">
+        <div class="card">
+          <div class="toolbar">
+            <select id="remStatus">
+              <option value="">All</option><option value="pending">Pending</option>
+              <option value="overdue">Overdue</option><option value="done">Done</option>
+              <option value="dismissed">Dismissed</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Due</th><th>Task</th><th>Lead</th><th>Status</th><th></th></tr></thead>
+              <tbody id="remBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Add reminder</h3>
+          <form id="remForm">
+            <label>Lead (optional)<select name="lead_id" id="remLead"></select></label>
+            <label>Task<input name="title" required maxlength="200" placeholder="e.g. Send fee structure"></label>
+            <label>Due<input name="due" type="datetime-local" required></label>
+            <label>Notes<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+            <button class="btn primary" type="submit">Add reminder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business & FAQs -->
+    <section id="tab-business" class="tab">
+      <div class="grid two">
+        <div class="card">
+          <h3>Business profile</h3>
+          <form id="bizForm">
+            <label>Business name<input name="name" required maxlength="120"></label>
+            <label>Business type<input name="business_type" maxlength="80" placeholder="Coaching centre, salon, agency…"></label>
+            <label>Description<textarea name="description" rows="3" maxlength="1500"></textarea></label>
+            <div class="two-col">
+              <label>Phone<input name="phone" maxlength="40"></label>
+              <label>Email<input name="email" maxlength="120"></label>
+            </div>
+            <label>Address<input name="address" maxlength="300"></label>
+            <label>Working hours<input name="working_hours" maxlength="200"></label>
+            <label>Services offered<textarea name="services" rows="3" maxlength="1000"></textarea></label>
+            <label>Reply tone<input name="tone" maxlength="120" placeholder="friendly and professional"></label>
+            <button class="btn primary" type="submit">Save profile</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>FAQ / knowledge base</h3>
+          <form id="faqForm">
+            <input type="hidden" name="id">
+            <label>Question<input name="question" required minlength="3" maxlength="300"></label>
+            <label>Answer<textarea name="answer" rows="3" required maxlength="1500"></textarea></label>
+            <label>Keywords (comma-separated, improves matching)<input name="keywords" maxlength="300"></label>
+            <div class="row">
+              <button class="btn primary" type="submit" id="faqSave">Add FAQ</button>
+              <button class="btn" type="button" id="faqCancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <div id="faqList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="leadDialog">
+    <h3 id="leadDialogTitle">Edit lead</h3>
+    <label>Name<input id="ldName" maxlength="120"></label>
+    <label>Contact (phone / email)<input id="ldContact" maxlength="120"></label>
+    <label>Requirement<textarea id="ldReq" rows="3" maxlength="1000"></textarea></label>
+    <div class="two-col">
+      <label>Urgency<select id="ldUrgency"><option>low</option><option>medium</option><option>high</option></select></label>
+      <label>Status<select id="ldStatus"><option>new</option><option>contacted</option><option>qualified</option><option>won</option><option>lost</option></select></label>
+    </div>
+    <label>Notes<textarea id="ldNotes" rows="3" maxlength="2000"></textarea></label>
+    <div class="row end">
+      <button class="btn" type="button" id="ldCancel">Cancel</button>
+      <button class="btn primary" type="button" id="ldSave">Save</button>
+    </div>
+  </dialog>
+
+  <div id="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
